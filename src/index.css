@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* StartupCheck Design System - All HSL */
+@layer base {
+  :root {
+    /* Core dark theme */
+    --background: 222 47% 8%;        /* #0a0f1e */
+    --background-elevated: 222 44% 10%; /* #0d1424 */
+    --foreground: 210 40% 98%;       /* #f8fafc */
+
+    --card: 222 44% 10%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 44% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 189 94% 43%;          /* cyan #06b6d4 */
+    --primary-foreground: 222 47% 8%;
+
+    --secondary: 217 91% 60%;        /* blue #3b82f6 */
+    --secondary-foreground: 210 40% 98%;
+
+    --accent: 189 94% 43%;
+    --accent-foreground: 222 47% 8%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%; /* #94a3b8 */
+
+    --success: 142 71% 45%;          /* #22c55e */
+    --warning: 38 92% 50%;           /* #f59e0b */
+    --destructive: 0 84% 60%;        /* #ef4444 */
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 0 0% 100%;             /* used with /[0.08] */
+    --input: 217 33% 17%;
+    --ring: 189 94% 43%;
+
+    --radius: 0.875rem;
+
+    /* Brand gradients & effects */
+    --gradient-brand: linear-gradient(135deg, hsl(189 94% 43%), hsl(217 91% 60%));
+    --gradient-radial: radial-gradient(circle at top right, hsl(189 94% 43% / 0.15), transparent 60%),
+                       radial-gradient(circle at bottom left, hsl(217 91% 60% / 0.12), transparent 55%);
+    --shadow-glow: 0 10px 40px -10px hsl(189 94% 43% / 0.4);
+    --shadow-card: 0 8px 32px -8px hsl(222 47% 4% / 0.6);
+
+    --sidebar-background: 222 47% 8%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 189 94% 43%;
+    --sidebar-primary-foreground: 222 47% 8%;
+    --sidebar-accent: 217 33% 17%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217 33% 17%;
+    --sidebar-ring: 189 94% 43%;
+  }
+
+  .dark {
+    /* Same as root — dark by default */
+    --background: 222 47% 8%;
+    --foreground: 210 40% 98%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(255 255 255 / 0.08);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image: var(--gradient-radial);
+    background-attachment: fixed;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    @apply tracking-tight;
+  }
+}
+
+@layer components {
+  .glass {
+    background: hsl(222 44% 10% / 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid hsl(0 0% 100% / 0.08);
+    box-shadow: var(--shadow-card);
+  }
+
+  .glass-strong {
+    background: hsl(222 44% 10% / 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid hsl(0 0% 100% / 0.1);
+  }
+
+  .gradient-text {
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .gradient-border {
+    position: relative;
+  }
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: var(--gradient-brand);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
